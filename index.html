@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикум «Цифровой след и ИИ»</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Практикум «Цифровой след и ИИ»</h1>
+      <p class="subtitle">аудит открытых данных и безопасное поведение · все данные обрабатываются локально</p>
+    </div>
+    <div class="participant">
+      <label for="participantId">ID участника (анонимно):</label>
+      <input id="participantId" type="text" placeholder="например, 01">
+      <button id="saveParticipantBtn" class="secondary">Сохранить ID</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы">
+    <button class="tab active" data-view="home">Главная</button>
+    <button class="tab" data-view="audit">Аудит</button>
+    <button class="tab" data-view="blockA">Блок А. Цифровой след</button>
+    <button class="tab" data-view="blockB">Блок Б. ИИ-сервисы</button>
+    <button class="tab" data-view="results">Результаты</button>
+  </nav>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="card hero">
+        <div class="hero-text">
+          <h2>Что о вас уже знают — и что вы передаёте сами</h2>
+          <p>Пройдите аудит открытых данных, потренируйтесь принимать безопасные решения и составьте личный план. 
+            Подходит для студентов и их родителей, школьников.</p>
+          <div class="row">
+            <button data-goto="audit">Начать с аудита</button>
+            <button class="secondary" data-goto="blockA">Перейти к заданиям</button>
+          </div>
+        </div>
+        <img src="assets/hero.svg" alt="Щит и защита данных" class="hero-img">
+      </div>
+
+      <div class="module-grid">
+        <div class="card module-card" data-goto="audit">
+          <img src="assets/mod1.svg" alt="" class="module-icon">
+          <div>
+            <h3>Аудит</h3>
+            <p>10 вопросов о профиле, поиске, утечках, сеансах, метаданных и ИИ. Индекс 0–100.</p>
+          </div>
+        </div>
+        <div class="card module-card" data-goto="blockA">
+          <img src="assets/mod2.svg" alt="" class="module-icon">
+          <div>
+            <h3>Блок А. Цифровой след</h3>
+            <p>5 заданий: приватность, поиск себя, утечки, сеансы, геометки.</p>
+          </div>
+        </div>
+        <div class="card module-card" data-goto="blockB">
+          <img src="assets/mod4.svg" alt="" class="module-icon">
+          <div>
+            <h3>Блок Б. ИИ-сервисы</h3>
+            <p>5 заданий: что вводить в чат, обезличивание, проверка ответов и источников, личный план.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Как проходит практикум</h3>
+          <ol>
+            <li><strong>Аудит</strong> — отметьте, как вы действуете сейчас, и получите индекс.</li>
+            <li><strong>Блок А</strong> — проверьте профиль, поиск, утечки, сеансы и метаданные.</li>
+            <li><strong>Блок Б</strong> — разберитесь, какие данные можно передавать в ИИ и как проверять ответы.</li>
+            <li><strong>Повторный аудит</strong> — сравните результат и зафиксируйте личный план.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Важно</h3>
+          <div class="notice">
+            <p>Практикум не запрашивает настоящие пароли, коды, номера карт и персональные данные. Проверки выполняются локально, результаты сохраняются в браузере и выгружаются только по вашему действию.</p>
+          </div>
+          <button id="resetAllBtn" class="danger">Сбросить все локальные данные</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-audit" class="view">
+      <div class="card">
+        <h2 class="title-with-icon"><img src="assets/mod1.svg" alt="" class="title-icon">Аудит открытых данных</h2>
+        <p>10 вопросов, пять блоков по два. Каждый ответ оценивается в 0–2 балла; индекс = сумма / 20 × 100. Чем выше индекс, тем безопаснее поведение.</p>
+        <div class="row">
+          <label>Режим:
+            <select id="auditMode">
+              <option value="pre">Аудит «до»</option>
+              <option value="post">Аудит «после»</option>
+            </select>
+          </label>
+          <button id="auditCalcBtn">Рассчитать и сохранить</button>
+          <button id="auditClearBtn" class="secondary">Очистить ответы</button>
+        </div>
+      </div>
+      <div id="auditContainer"></div>
+      <div id="auditResult" class="card hidden"></div>
+    </section>
+
+    <section id="view-blockA" class="view">
+      <div class="card">
+        <h2 class="title-with-icon"><img src="assets/mod2.svg" alt="" class="title-icon">Блок А. Цифровой след</h2>
+        <p>Пять заданий о том, что о вас видно и кому доступно. Отмечайте выполненные действия и сохраняйте результат.</p>
+        <span id="blockAProgress" class="muted"></span>
+      </div>
+      <div id="blockAContainer"></div>
+    </section>
+
+    <section id="view-blockB" class="view">
+      <div class="card">
+        <h2 class="title-with-icon"><img src="assets/mod4.svg" alt="" class="title-icon">Блок Б. ИИ-сервисы</h2>
+        <p>Пять заданий о данных в ИИ-чатах, проверке ответов и личном плане.</p>
+        <span id="blockBProgress" class="muted"></span>
+      </div>
+      <div id="blockBContainer"></div>
+    </section>
+
+    <section id="view-results" class="view">
+      <div class="card">
+        <h2>Результаты</h2>
+        <div id="resultsContainer"></div>
+        <div class="row">
+          <button id="exportJsonBtn">Скачать результаты (JSON)</button>
+          <button id="importJsonBtn" class="secondary">Загрузить JSON</button>
+          <input type="file" id="importJsonInput" accept=".json,application/json" hidden>
+        </div>
+        <p class="muted">Загрузка JSON восстанавливает сохранённые ответы и результаты в этом браузере. Это удобно, если аудит «до» и «после» проходят с разрывом: после первой встречи скачайте файл, перед второй — загрузите его здесь.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
